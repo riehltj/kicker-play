@@ -10,3 +10,5 @@
 
 ball.png was cropped, rotated and enlarged. The audio files were renamed only.
 The in-game credits screen must keep the Gregor Quendel line. Keep it in step with this file.
+
+College names, order and colors come from Wikipedia (CC BY-SA 4.0): the 2026 NCAA Division I FBS, II and III football rankings pages, the 2026 conference standings, and Module:College_color/data. School names belong to the schools, which have no part in this game.
