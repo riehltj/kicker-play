@@ -3,7 +3,10 @@
 | File | Source | Author | License |
 |---|---|---|---|
 | art/ball.png | https://opengameart.org/content/football-pack | looneybits | CC0 |
-| ui/*, fonts/kenney_future_narrow.ttf | https://opengameart.org/content/ui-pack | Kenney (kenney.nl) | CC0 |
+| fonts/permanent_marker.ttf | https://fonts.google.com/specimen/Permanent+Marker | Font Diner | Apache 2.0 |
+| fonts/patrick_hand.ttf | https://fonts.google.com/specimen/Patrick+Hand | Patrick Wagesreiter | OFL 1.1 |
+| fonts/jersey_10.ttf | https://fonts.google.com/specimen/Jersey+10 | Sarah Cadigan-Fried | OFL 1.1 |
+| fonts/barlow_condensed.ttf | https://fonts.google.com/specimen/Barlow+Condensed | Jeremy Tribby | OFL 1.1 |
 | audio/kick.ogg | https://opengameart.org/content/punch | Iwan "qubodup" Gabovitch | CC0 |
 | audio/post.ogg | https://opengameart.org/content/100-cc0-sfx | rubberduck | CC0 |
 | audio/cheer.wav, audio/crowd.wav | https://opengameart.org/content/free-crowd-cheering-sounds | Gregor Quendel (gregorquendel.com) | CC-BY 4.0, **credit required** |
