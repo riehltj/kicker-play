@@ -112,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":2789016,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":1663364,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -216,6 +216,36 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
+<script>
+// When the phone takes the graphics away or the game breaks, start again by itself. Matches are saved as they are played.
+(() => {
+	const KEY = 'kicker-recovered';
+	const last = Number(sessionStorage.getItem(KEY) || 0);
+	window.kickerRecovered = last > 0 && Date.now() - last < 15000;
+	let restarting = false;
+	const restart = () => {
+		if (restarting) return;
+		restarting = true;
+		const go = () => {
+			// Never loop: if it broke again right away, wait for a tap.
+			if (window.kickerRecovered && performance.now() < 15000) {
+				const bar = document.getElementById('offline');
+				bar.textContent = 'Something went wrong. Tap to restart';
+				bar.style.cssText += ';display:block;pointer-events:auto;padding:40vh 10px 0;top:0;bottom:0';
+				bar.onclick = () => location.reload();
+				return;
+			}
+			sessionStorage.setItem(KEY, Date.now());
+			location.reload();
+		};
+		if (document.hidden) document.addEventListener('visibilitychange', go, { once: true }); else go();
+	};
+	document.getElementById('canvas').addEventListener('webglcontextlost', (e) => { e.preventDefault(); e.stopImmediatePropagation(); restart(); }, true);
+	const broken = (e) => e instanceof WebAssembly.RuntimeError || e instanceof RangeError || /abort|out of memory/i.test(String(e && e.message || e));
+	addEventListener('error', (e) => { if (broken(e.error || e.message)) restart(); });
+	addEventListener('unhandledrejection', (e) => { if (e.reason instanceof WebAssembly.RuntimeError) restart(); });
+})();
+</script>
 <div id="offline" style="position:fixed;left:0;right:0;top:env(safe-area-inset-top,0);padding:10px;text-align:center;font:600 15px -apple-system,sans-serif;color:#16213e;background:#ffd23f;z-index:9;pointer-events:none;display:none"></div>
 <script>
 (async () => {
