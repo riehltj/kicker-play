@@ -1,6 +1,6 @@
 // Saves the whole game on the first visit so it plays with no connection.
 // build_web.sh fills in the version and copies this over Godot's own worker.
-const CACHE = 'kicker-20261230102219';
+const CACHE = 'kicker-20261230102729';
 const FILES = ['index.html', 'index.js', 'index.wasm', 'index.pck', 'index.png', 'index.manifest.json', 'index.icon.png',
 	'index.apple-touch-icon.png', 'index.144x144.png', 'index.180x180.png', 'index.512x512.png',
 	'index.audio.worklet.js', 'index.audio.position.worklet.js'];
